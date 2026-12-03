@@ -1,0 +1,12 @@
+Environment Report
+
+Operating System: Windows
+Project Location: E:\Projects\craftFlow
+Free Space on Project Drive: 10.93 GB
+
+Node.js: v24.15.0
+npm: 11.12.1
+Git: git version 2.53.0.windows.2
+VS Code: 1.145.2
+
+All tools working: Yes=
