@@ -4,6 +4,15 @@
 // If the pricing type is MANUAL, explain that manual quotation review is needed.
 // Otherwise, report that the request is eligible for automatic price calculation.
 
+// Test these scenarios:
+/*
+Product active	Quantity	Pricing type	Expected result
+true	        1000	    MANUAL	        Manual review required
+false	        1000	    MANUAL	        Product unavailable
+true	        0	        FIXED	        Invalid quantity
+true	        50	        FIXED	        Below minimum quantity
+true	        1000	    FIXED	        Eligible for automatic pricing
+*/
 const productName = "Business Card";
 const isProductActive = true;
 const quantity = 1000;
