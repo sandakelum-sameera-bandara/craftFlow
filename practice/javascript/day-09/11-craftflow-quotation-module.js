@@ -51,3 +51,9 @@ function checkQuotationEligibility(
         return "Invalid pricing type.";
     }
 }
+
+console.log(checkQuotationEligibility(true,true,1000,1000,"MANUAL"));
+console.log(checkQuotationEligibility(false,true,1000,1000,"MANUAL"));
+console.log(checkQuotationEligibility(true,false,1000,1000,"FIXED"));
+console.log(checkQuotationEligibility(true,true,50,1000,"FIXED"));
+console.log(checkQuotationEligibility(true,true,1000,1000,"FIXED"));
