@@ -7,7 +7,7 @@ apiConnection().then((message) => {
 })
 
 // Exercise B — Await
-/* function getProducts() {
+function getProducts() {
     return new Promise((resolve) => {
         setTimeout(() => {
             const products = [
@@ -26,11 +26,11 @@ async function displayProducts(){
 }
 
 displayProducts()
- */
+
 
 
 // Exercise C — Error handling
-/* function getProducts(productId){
+function getProducts(productId){
     return new Promise((resolve, reject) => {
         setTimeout(() => {
             if (productId === 1){
@@ -52,7 +52,7 @@ async function displayProduct(){
 };
 
 displayProduct();
- */
+
 
 
 // Exercise D — Quotation calculation
@@ -100,3 +100,63 @@ async function displayQuotation(){
     }
 }
 displayQuotation()
+
+// Exercise D correct complete code
+
+/* function getProduct(productId) {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            const products = [
+                { id: 1, name: "Business Card", price: 5 },
+                { id: 2, name: "Flyer", price: 3 }
+            ];
+
+            const product = products.find(
+                (item) => item.id === productId
+            );
+
+            if (product) {
+                resolve(product);
+            } else {
+                reject(new Error("Product not found."));
+            }
+        }, 1000);
+    });
+}
+
+async function calculateQuotation(productId, quantity) {
+    try {
+        if (!Number.isInteger(quantity) || quantity <= 0) {
+            throw new Error("Quantity must be a positive integer.");
+        }
+
+        const product = await getProduct(productId);
+
+        const total = product.price * quantity;
+
+        return {
+            productName: product.name,
+            quantity: quantity,
+            unitPrice: product.price,
+            total: total
+        };
+
+    } catch (error) {
+        console.log(`Quotation failed: ${error.message}`);
+        throw error;
+    }
+}
+
+async function displayQuotation() {
+    try {
+        const quotation = await calculateQuotation(1, 200);
+        console.log(quotation);
+
+    } catch (error) {
+        console.log("Unable to display quotation.");
+        console.log(error.message);
+    }
+}
+
+displayQuotation();
+ */

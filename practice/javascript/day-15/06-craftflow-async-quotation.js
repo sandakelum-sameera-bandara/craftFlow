@@ -75,3 +75,50 @@ async function displayQuotation(){
 }
 displayQuotation()
 
+
+/* Correct one:
+
+async function createQuotation(productId, quantity) {
+    try {
+        // Step 1: Retrieve the product
+        const product = await getProductById(productId);
+
+        // Step 2: Check product availability
+        if (!product.isActive) {
+            throw new Error("Product is inactive");
+        }
+
+        // Step 3: Validate quantity
+        validateQuantity(quantity);
+
+        // Step 4: Calculate total
+        const total = product.price * quantity;
+
+        // Step 5: Return quotation
+        return {
+            productName: product.name,
+            quantity: quantity,
+            unitPrice: product.price,
+            total: total
+        };
+
+    } catch (error) {
+        console.log(`Quotation failed: ${error.message}`);
+        throw error;
+    }
+}
+
+async function displayQuotation() {
+    try {
+        const quotation = await createQuotation(1, 200);
+
+        console.log(quotation);
+
+    } catch (error) {
+        console.log("Unable to display quotation");
+        console.log(error.message);
+    }
+}
+
+displayQuotation();
+ */
