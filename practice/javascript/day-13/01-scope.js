@@ -6,22 +6,22 @@ function apps (){
 apps ()
 
 
-// function calculateQuotation(){
-//     const subtotal = 2500;
-//     return subtotal;
-// }
+function calculateQuotation(){
+    const subtotal = 2500;
+    return subtotal;
+}
 
-// console.log(subtotal);
-// // ReferenceError: subtotal is not defined
+console.log(subtotal);
+// ReferenceError: subtotal is not defined
 
-// if(true){
-//     let business = "CraftFlow";
-//     var total = 500;
-// }
+if(true){
+    let business = "CraftFlow";
+    var total = 500;
+}
 
-// console.log(business);
-// console.log(total);
-// // ReferenceError: business is not defined
+console.log(business);
+console.log(total);
+// ReferenceError: business is not defined
 
 
 const productName = "Business Card";

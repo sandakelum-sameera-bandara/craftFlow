@@ -1,3 +1,113 @@
+// how to implement in javascript
+
+// 1. Product inventory report
+
+// Write:
+// function generateProductReport(products) {
+
+// }
+
+
+// Display:
+// - Total product count.
+// - Active product count.
+// - Inactive product count.
+// - Total catalogue value.
+// - Average product price.
+// 2. Search products
+
+// Write:
+// function searchProducts(products, searchTerm) {
+
+// }
+
+
+// Requirements:
+// - Search product names.
+// - Search should be case-insensitive.
+// - Return all matching products.
+// - Return an empty array if nothing matches.
+// Hint: Explore .toLowerCase() and .includes().
+
+// 3. Update product status
+
+// Write:
+// function updateProductStatus(products, productId, newStatus) {
+
+// }
+
+
+// Requirements:
+// - Find the product by ID.
+// - Update its isActive property.
+// - Return true if successful.
+// - Return false if the product does not exist or the status is invalid.
+// Only Boolean values are allowed for newStatus.
+
+// 4. Generate a quotation summary
+
+// Use this quotation data:
+// const quotationItems = [
+//  {
+//  productName: "Business Card",
+//  quantity: 500,
+//  unitPrice: 5
+//  },
+//  {
+//  productName: "Flyer",
+//  quantity: 1000,
+//  unitPrice: 3
+//  },
+//  {
+//  productName: "Poster",
+//  quantity: 50,
+//  unitPrice: 60
+//  }
+// ];
+
+
+// Write:
+// function calculateQuotationTotal(items) {
+
+// }
+
+
+// Calculate each item's subtotal and the overall quotation total.
+
+// Expected result:
+// ProductSubtotal
+// Business Card2,500
+// Flyer3,000
+// Poster3,000
+// Total8,500
+
+// 5. Nested-loop option report
+
+// Use this data:
+// const productsWithOptions = [
+//  {
+//  name: "Business Card",
+//  options: ["Single Side", "Double Side"]
+//  },
+//  {
+//  name: "Flyer",
+//  options: ["A4", "A5", "A6"]
+//  },
+//  {
+//  name: "Banner",
+//  options: ["Indoor", "Outdoor"]
+//  }
+// ];
+
+
+// Use nested loops to display all products and their available options.
+
+// Also calculate the total number of options.
+
+// Expected result:
+// Total products: 3
+// Total options: 7
+
 const products = [
     {
         id: "P001",
