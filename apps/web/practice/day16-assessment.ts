@@ -38,21 +38,23 @@ function calculateSubtotal(
 calculateSubtotal(100, 5.50);
 
 
-type quotationStatus = "PENDING" | "APPROVED" | "REJECTED"
+type QuotationStatus = "PENDING" | "APPROVED" | "REJECTED"
+const quotationStatus: QuotationStatus = "PENDING";
+
 
 
 const customer: Customer = {
     id: 1,
-    name: "Business Card",
+    name: "Kasun",
     email: "customer@gmail.com"
-}
+};
 
 
 
 interface Customer {
     id: number,
     name: string,
-    email: string
+    email?: string
 }
 
 interface QuotationItems {
@@ -61,6 +63,11 @@ interface QuotationItems {
     unitPrice: number
 }
 
+const items: QuotationItems[] = [
+    { productId: 1, quantity: 100, unitPrice: 5 },
+    { productId: 2, quantity: 200, unitPrice: 3 },
+    { productId: 3, quantity: 50, unitPrice: 10 }
+];
 
 
 function calculateQuotationTotal (items: QuotationItems[]): number {
@@ -78,9 +85,13 @@ function calculateQuotationTotal (items: QuotationItems[]): number {
         }
 
         total += item.quantity * item.unitPrice;
-        return total;
-
     }
+    return total;
+
 }
 
-
+console.log(calculateQuotationTotal(items));
+console.log(objectOne);
+console.log(objectTwo);
+console.log(quotationStatus);
+console.log(customer);
