@@ -1,20 +1,14 @@
 
-import type { ProductCardProps, ProductStatus } from "../types/product";
+import type { ProductCardProps } from "../types/product";
+import ProductStatus from "./ProductStatus"
 
+function ProductCard({ product,onViewDetails }: ProductCardProps) {
 
-function ProductCard({ product }: ProductCardProps) {
-
-    const status : ProductStatus = product.isActive
-    ? "ACTIVE"
-    : "INACTIVE";
-
-    const statusClass = 
-    status === "ACTIVE"
-    ? "bg-emerald-100 text-emarald-800"
-    : "bg-red-100 text-red-800"
 
     return(
-        <article className="flex flex-col rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+        <article className="flex flex-col rounded-4xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+
+
             <div className="flex items-start justify-between gap-3">
                 <h3 className="text-xl font-semibold text-slate-900">
                     {product.name}
@@ -40,10 +34,7 @@ function ProductCard({ product }: ProductCardProps) {
                 <strong className="text-lg font-bold text-slate-900">
                     Rs. {product.price.toFixed(2)}
                 </strong>
-
-                <span className={`rounded-full px-3 py-1 text-sm font-semibold ${statusClass}`}>
-                    {status === "ACTIVE" ? "Availabe" : "Unavailable"}
-                </span>
+                <ProductStatus isActive={product.isActive} />
             </div>
 
             {product.stockQuantity === 0 && (
@@ -59,6 +50,14 @@ function ProductCard({ product }: ProductCardProps) {
                     </p>        
                 )
             }
+
+            <button
+                type="button"
+                onClick={() => onViewDetails(product)}
+                className="mt-5 rounded-full bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-700"
+                >
+                View details
+            </button>            
 
         </article>
     );

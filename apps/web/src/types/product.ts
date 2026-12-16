@@ -13,4 +13,5 @@ export interface Product {
 
 export interface ProductCardProps {
     product: Product;
+    onViewDetails: (product: Product) => void;
 }

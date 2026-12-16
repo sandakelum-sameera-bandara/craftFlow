@@ -4,9 +4,10 @@ import ProductCard from "./ProductCard";
 
 interface ProductListProps {
   products: Product[];
+  onViewDetails: (product: Product) => void;
 };
 
-function ProductList({ products }: ProductListProps) {
+function ProductList({ products, onViewDetails }: ProductListProps) {
     if(products.length === 0){
         return(
             <p className="rounded-lg bg-white p-8 text-center text-slate-500">
@@ -21,6 +22,7 @@ function ProductList({ products }: ProductListProps) {
                 <ProductCard
                     key={product.id}
                     product={product}
+                    onViewDetails={onViewDetails}
                     />
             ))}
         </div>
