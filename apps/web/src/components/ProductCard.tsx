@@ -2,7 +2,7 @@
 import type { ProductCardProps } from "../types/product";
 import ProductStatus from "./ProductStatus"
 
-function ProductCard({ product,onViewDetails }: ProductCardProps) {
+function ProductCard({ product, onViewDetails, addToShortList }: ProductCardProps) {
 
 
     return(
@@ -26,7 +26,7 @@ function ProductCard({ product,onViewDetails }: ProductCardProps) {
                 {product.category}
             </p>
 
-            <p className="mt-2 flex-1 text-sm leading-6 text-slatr-600">
+            <p className="mt-2 flex-1 text-sm leading-6 text-slate-600">
                 {product.description}
             </p>
 
@@ -57,7 +57,15 @@ function ProductCard({ product,onViewDetails }: ProductCardProps) {
                 className="mt-5 rounded-full bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-700"
                 >
                 View details
-            </button>            
+            </button>      
+            <button
+                type="button"
+                onClick={() => addToShortList(product)}
+                className="mt-5 rounded-full bg-slate-400 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-600"
+                >
+                Add to shortlist
+            </button>      
+  
 
         </article>
     );
