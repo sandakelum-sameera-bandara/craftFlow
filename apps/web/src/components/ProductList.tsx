@@ -6,13 +6,14 @@ interface ProductListProps {
   products: Product[];
   onViewDetails: (product: Product) => void;
   addToShortList: (product: Product) => void;
+  emptyMessage?: string;
 };
 
-function ProductList({ products, onViewDetails, addToShortList}: ProductListProps) {
+function ProductList({ products, onViewDetails, addToShortList, emptyMessage = "No products available."}: ProductListProps) {
     if(products.length === 0){
         return(
             <p className="rounded-lg bg-white p-8 text-center text-slate-500">
-                No products available.
+                {emptyMessage}
             </p>
         );
     }

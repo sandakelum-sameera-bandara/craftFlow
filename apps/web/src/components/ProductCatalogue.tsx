@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react'
-import { products } from '../data/products';
+import { useNavigate } from 'react-router';
+import { getProducts } from "../services/productService";
 import ProductList from './ProductList';
 import type { Product } from '../types/product';
-import ProductDetails from './ProductDetails';
 import { filterProducts } from "../utils/productHelpers";
-import EffectPractice from './EffectPractice';
 
 const ProductCatalogue = () => {
 
@@ -12,13 +11,76 @@ const ProductCatalogue = () => {
 
     const [showAvailableOnly, setShowAvailableOnly] = useState(false);
 
-    const [selectedProduct, setSelectedProduct] = useState<Product | null>(null)
-
     const [shortlist, setShortlist] = useState<Product[]>([])
+
+    const navigate = useNavigate();
+
+    const [products, setProducts] = useState<Product[]>([]);
+
+    const [isLoading, setIsLoading] = useState(true);
+
+    const [error, setError] = useState<string | null>(null)
+
+    const [retryCount, setRetryCount] = useState(0)
+
+    useEffect(() => {
+        const controller = new AbortController();
+
+        async function loadProducts(){
+            try{
+                setIsLoading(true)
+                setError(null)
+
+                const data = await getProducts(controller.signal);
+                setProducts(data);
+            } catch (error) {
+                if(!controller.signal.aborted){
+                    setError(
+                        error instanceof Error 
+                            ? error.message
+                            : "Something went wrong"
+                    )
+                }
+
+            } finally {
+                if(!controller.signal.aborted){
+                    setIsLoading(false)
+                }
+            }
+        }
+        loadProducts()
+        return() => {
+            controller.abort();
+        }
+    }, [retryCount])
 
     useEffect(() => {
         document.title = `CraftFlow | Shortlist (${shortlist.length})`;     
     }, [shortlist.length])
+
+    if(isLoading){
+        return <p>Loading products...</p>
+    }
+
+    if (error) {
+        return (
+            <section>
+                <p>Error: {error}</p>
+
+                <button
+                    type="button"
+                    onClick={() =>
+                        setRetryCount((previous) => previous + 1)
+                    }
+                    className="rounded-xl bg-teal-500 px-3 py-2 text-white"
+                >
+                    Retry
+                </button>
+            </section>
+        );
+    }
+
+
 
 
 
@@ -31,17 +93,12 @@ const ProductCatalogue = () => {
     function handleClearFilter(){
         setSearchTerm("")
         setShowAvailableOnly(false)
-        setSelectedProduct(null)
-
     }
 
-    function handleViewDetails(product: Product){
-        setSelectedProduct(product)
+    function handleViewDetails(product: Product) {
+        navigate(`/products/${product.id}`);
     }
 
-    function handleCloseDetails() {
-        setSelectedProduct(null);
-    }
 
 
     function handleAddToShortlist(product: Product){
@@ -114,17 +171,15 @@ const ProductCatalogue = () => {
                 products={filteredProducts}
                 onViewDetails={handleViewDetails}
                 addToShortList={handleAddToShortlist}
+                emptyMessage={
+                    products.length === 0
+                        ? "No products are available right now."
+                        : "No products match your search or filters."
+                }
 
             />
 
-            {selectedProduct && (
-                <ProductDetails 
-                    product={selectedProduct}
-                    onClose={handleCloseDetails}  
-            />            
-            )}
 
-            <EffectPractice />
 
             <section className="mt-8 rounded-xl border border-slate-200 bg-white p-6">
                 <h2 className="text-xl font-bold">

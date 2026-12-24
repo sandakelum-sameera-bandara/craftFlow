@@ -1,4 +1,5 @@
 import type { Product } from "../types/product";
+import { useParams } from "react-router";
 
 interface ProductDetailsProps {
   product: Product;
@@ -7,11 +8,14 @@ interface ProductDetailsProps {
 
 function ProductDetails({product, onClose}: ProductDetailsProps) {
 
+    const {productId} = useParams();
+
 
     return (
         <div>
             <div className='rounded-3xl border border-blue-200 bg-blue-50 p-6'>
                 <div className='flex items-start justify-between gap-4'>
+                    <h1>Product ID: {productId}</h1>
                     <h3 className='text-xl font-bold text-slate-900'>
                         {product.name}
                     </h3>
