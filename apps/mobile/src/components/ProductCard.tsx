@@ -22,25 +22,23 @@ export default function ProductCard({product, onViewDetails}: ProductCardProps){
             <Text style={styles.shortDescription}>{product.shortDescription}</Text>
             <Text style={styles.price}>Rs. {product.price.toFixed(2)}</Text>
 
-            <LinearGradient
-                // Gradient colors from start to end
-                colors={['#FF3B1D', '#FF7500', '#FFC15E']}
-                // Optional: makes the gradient horizontal (left to right)
-                start={{ x: 0, y: 0 }}
-                end={{ x: 1, y: 0 }}
-                style={styles.gradient}
+            <Pressable
+                onPress={handlePress}
+                style={({ pressed }) => ({
+                    opacity: pressed ? 0.7 : 1
+                })}
             >
-  
-                <Pressable
-                    onPress={handlePress}
-                    style={({pressed}) => [
-                        // styles.button,
-                        {opacity: pressed ? 0.7 : 1}
-                    ]}
+                <LinearGradient
+                    colors={['#FF3B1D', '#FF7500', '#FFC15E']}
+                    start={{ x: 0, y: 0 }}
+                    end={{ x: 1, y: 0 }}
+                    style={styles.gradient}
                 >
-                    <Text style={styles.buttonText}>View Details</Text>
-                </Pressable>
-            </LinearGradient>
+                    <Text style={styles.buttonText}>
+                        View Details
+                    </Text>
+                </LinearGradient>
+            </Pressable>        
         </View>
     )
 }

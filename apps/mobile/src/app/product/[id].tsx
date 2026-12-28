@@ -1,8 +1,13 @@
-import { View, Text, StyleSheet, Pressable } from 'react-native';
+import { View, Text, StyleSheet, Pressable, ScrollView } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { products } from '@/data/products';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { useState } from 'react';
+import QuantitySelector from '@/components/QuantitySelector';
 
 export default function ProductDetailsScreen() {
+
+    const [quantity, setQuantity] = useState(1)
 
     const router = useRouter();
 
@@ -13,6 +18,14 @@ export default function ProductDetailsScreen() {
     const product = Number.isFinite(productId)
         ? products.find((item) => item.id === productId)
         : undefined;
+
+    function handleIncreaseQuantity(){
+        setQuantity(currentQuantity => currentQuantity + 1)
+    }
+
+    function handleDecreaseQuantity(){
+        setQuantity(currentQuantity => Math.max(1, currentQuantity - 1))
+    }
 
     if (!product) {
         return (
@@ -33,31 +46,35 @@ export default function ProductDetailsScreen() {
     }
 
     return (
-        <View style={styles.container}>
+        <SafeAreaView style={styles.screen}>
 
-            <Pressable onPress={() => router.back()}>
-                <Text style={styles.backButton}>← Back</Text>
-            </Pressable>
+            <ScrollView contentContainerStyle={styles.content}>
 
-            <Text style={styles.heading}>
-                Product Details
-            </Text>
+                <Pressable onPress={() => router.back()}>
+                    <Text style={styles.backButton}>← Back</Text>
+                </Pressable>
 
-            <View style={styles.productContainer}>
-                <Text style={styles.name}>
-                    {product.name}
+                <Text style={styles.heading}>
+                    Product Details
                 </Text>
 
-                <Text style={styles.description}>
-                    {product.description}
-                </Text>
+                <View style={styles.productContainer}>
+                    <Text style={styles.name}>
+                        {product.name}
+                    </Text>
 
-                <Text style={styles.price}>
-                    Rs. {product.price.toFixed(2)}
-                </Text>
-            </View>
+                    <Text style={styles.description}>
+                        {product.description}
+                    </Text>
 
-        </View>
+                    <Text style={styles.price}>
+                        Rs. {product.price.toFixed(2)}
+                    </Text>
+                </View>
+                <QuantitySelector quantity={quantity} onIncrease={handleIncreaseQuantity} onDecrease={handleDecreaseQuantity}/>
+
+            </ScrollView>
+        </SafeAreaView>
     );
 }
 
@@ -102,7 +119,15 @@ const styles = StyleSheet.create({
 
     backButton: {
         fontSize: 16,
-        color: '#036C5F',
+        color: '#FF7500',
         fontWeight: 'bold',
+    },
+    screen: {
+        flex: 1,
+        backgroundColor: '#FFFFFF'
+    },
+    content: {
+        padding: 20,
+        paddingBottom: 32
     },
 });
