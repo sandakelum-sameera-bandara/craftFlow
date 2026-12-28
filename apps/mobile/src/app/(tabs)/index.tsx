@@ -93,7 +93,7 @@ const styles = StyleSheet.create({
         height: 15,
     },
     horizontalLine: {
-        height: 1, // Or use StyleSheet.hairlineWidth
+        height: 1,
         backgroundColor: '#A9A9A9',
         marginVertical: 10,
         marginHorizontal: 20
