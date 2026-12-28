@@ -1,5 +1,6 @@
 import { View, Text, Pressable, StyleSheet } from "react-native";
 import { Product } from "@/types/product";
+import { LinearGradient } from 'expo-linear-gradient';
 
 
 interface ProductCardProps{
@@ -21,15 +22,25 @@ export default function ProductCard({product, onViewDetails}: ProductCardProps){
             <Text style={styles.shortDescription}>{product.shortDescription}</Text>
             <Text style={styles.price}>Rs. {product.price.toFixed(2)}</Text>
 
-            <Pressable
-                onPress={handlePress}
-                style={({pressed}) => [
-                    styles.button,
-                    {opacity: pressed ? 0.7 : 1}
-                ]}
+            <LinearGradient
+                // Gradient colors from start to end
+                colors={['#FF3B1D', '#FF7500', '#FFC15E']}
+                // Optional: makes the gradient horizontal (left to right)
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 0 }}
+                style={styles.gradient}
             >
-                <Text style={styles.buttonText}>View Details</Text>
-            </Pressable>
+  
+                <Pressable
+                    onPress={handlePress}
+                    style={({pressed}) => [
+                        // styles.button,
+                        {opacity: pressed ? 0.7 : 1}
+                    ]}
+                >
+                    <Text style={styles.buttonText}>View Details</Text>
+                </Pressable>
+            </LinearGradient>
         </View>
     )
 }
@@ -58,20 +69,26 @@ const styles = StyleSheet.create({
         color:  "#000000"
     },
 
-    button: {
-        backgroundColor: '#036c5f',
-        borderRadius: 20,
-        paddingHorizontal: 6,
-        paddingVertical: 2,
-        alignItems: "center",
-        justifyContent: "center",
-        height: 35
-    },
+    // button: {
+    //     borderRadius: 20,
+    //     paddingHorizontal: 6,
+    //     paddingVertical: 2,
+    //     alignItems: "center",
+    //     justifyContent: "center",
+    //     height: 35
+    // },
     buttonText: {
         color:  "#ffffff",
         fontWeight: '600',
         fontSize: 15,
-    }
+    },
+    gradient: {
+        paddingVertical: 14,
+        paddingHorizontal: 28,
+        alignItems: 'center',
+        justifyContent: 'center',
+        borderRadius: 20
+    },
 
 });
 

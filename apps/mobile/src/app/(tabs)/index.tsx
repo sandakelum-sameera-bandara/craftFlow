@@ -1,26 +1,32 @@
 import ProductCard from "@/components/ProductCard";
 import { products } from "@/data/products";
-import { Product } from "@/types/product";
+import type { Product } from "@/types/product"
 import { SafeAreaView } from 'react-native-safe-area-context'
 import {
     View,
     Text,
     StyleSheet,
     FlatList,
-    Alert
 } from "react-native";
+import { useRouter } from 'expo-router'
 
 const ItemSeparator = () => <View style={styles.separator} />;
 
+
 export default function HomeScreen() {
 
-    function handleViewDetails(product: Product) {
-        Alert.alert(
-            product.name,
-            product.description
-        );
-    }
+    const router = useRouter()
 
+    function handleViewDetails(product: Product) {
+
+        router.push({
+            pathname: '/product/[id]',
+            params: {
+                id: product.id.toString()
+            }
+        });
+
+}
     return (
         <SafeAreaView 
             edges={['top', 'left', 'right']}
