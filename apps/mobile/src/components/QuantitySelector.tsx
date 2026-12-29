@@ -43,11 +43,11 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'center',
         alignItems: 'center',
-        margin: 20,
-        gap: 20
+        margin: 10,
+        gap: 10
     },
     quantity: {
-        fontSize: 50,
+        fontSize: 40,
         color: '#FF7500',
         fontWeight: 'bold'
     },
@@ -58,8 +58,8 @@ const styles = StyleSheet.create({
         paddingVertical: 2,
         alignItems: "center",
         justifyContent: "center",
-        width: 55,
-        height: 55,
+        width: 40,
+        height: 40,
         margin: 10
     },
     buttonText: {

@@ -4,6 +4,7 @@ import { products } from '@/data/products';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useState } from 'react';
 import QuantitySelector from '@/components/QuantitySelector';
+import ProductInfo from '@/components/ProductInfo';
 
 export default function ProductDetailsScreen() {
 
@@ -45,33 +46,46 @@ export default function ProductDetailsScreen() {
         );
     }
 
+    const subtotal = product.price * quantity
+
     return (
         <SafeAreaView style={styles.screen}>
 
             <ScrollView contentContainerStyle={styles.content}>
 
                 <Pressable onPress={() => router.back()}>
-                    <Text style={styles.backButton}>← Back</Text>
+                    <Text style={styles.backButton}> ⇽ Back</Text>
                 </Pressable>
 
                 <Text style={styles.heading}>
                     Product Details
                 </Text>
 
-                <View style={styles.productContainer}>
-                    <Text style={styles.name}>
-                        {product.name}
-                    </Text>
+                <ProductInfo name={product.name} description={product.description} price={product.price}/>
 
-                    <Text style={styles.description}>
-                        {product.description}
-                    </Text>
 
-                    <Text style={styles.price}>
-                        Rs. {product.price.toFixed(2)}
-                    </Text>
-                </View>
+                <Text style={styles.sectionHeading}>Select quantity</Text>
                 <QuantitySelector quantity={quantity} onIncrease={handleIncreaseQuantity} onDecrease={handleDecreaseQuantity}/>
+
+                <View style={styles.orderSummaryContainer}>
+                    <Text style={{ fontWeight: 'bold', fontSize: 20 }}>Order summary</Text>
+
+                    <View style={styles.orderSummaryNormal}>
+                        <Text style={styles.orderSummaryNormalText}>Unit price</Text>
+                        <Text style={styles.orderSummaryNormalText}>Rs. {product.price.toFixed(2)}</Text>
+                    </View>
+                    <View style={styles.orderSummaryNormal}>
+                        <Text style={styles.orderSummaryNormalText}>Quantity</Text>
+                        <Text style={styles.orderSummaryNormalText}>{quantity}</Text>
+                    </View>
+                    <View style={styles.horizontalLine} />
+                    
+                    <View style={styles.orderSummaryNormal}>
+                        <Text style={styles.subtotal}>Subtotal</Text>
+                        <Text style={styles.subtotal}>Rs. { subtotal.toFixed(2) }</Text>
+                    </View>
+
+                </View>
 
             </ScrollView>
         </SafeAreaView>
@@ -91,32 +105,6 @@ const styles = StyleSheet.create({
         color: '#000000',
         marginVertical: 20,
     },
-
-    productContainer: {
-        backgroundColor: '#F1F5F9',
-        padding: 20,
-        borderRadius: 12,
-    },
-
-    name: {
-        fontSize: 24,
-        fontWeight: 'bold',
-        color: '#000000',
-        marginBottom: 12,
-    },
-
-    description: {
-        fontSize: 16,
-        color: '#475569',
-        marginBottom: 15,
-    },
-
-    price: {
-        fontSize: 20,
-        fontWeight: 'bold',
-        color: '#036C5F',
-    },
-
     backButton: {
         fontSize: 16,
         color: '#FF7500',
@@ -130,4 +118,42 @@ const styles = StyleSheet.create({
         padding: 20,
         paddingBottom: 32
     },
+    subtotal: {
+        fontSize: 18,
+        fontWeight: 'bold',
+        justifyContent: 'space-between'
+    },
+    horizontalLine: {
+        height: 1,
+        backgroundColor: '#A9A9A9',
+        marginVertical: 10,
+        marginHorizontal: 5,
+    },
+    orderSummaryNormalText: {
+        fontSize: 18
+    },
+    orderSummaryNormal: { 
+        flexDirection: 'row', 
+        justifyContent: 'space-between' 
+    },
+    orderSummaryContainer: {
+        borderWidth: 1,
+        borderRadius: 12,
+        borderColor: '#CBD5E1',
+        padding: 16,
+        backgroundColor: '#F1F5F9',
+        gap: 10
+    },
+    description: {
+        fontSize: 16,
+        color: '#475569',
+        marginBottom: 15,
+    },
+    sectionHeading: {
+        fontWeight: 'bold',
+        marginTop: 20,
+        fontSize: 20,
+    },    
+
+
 });
