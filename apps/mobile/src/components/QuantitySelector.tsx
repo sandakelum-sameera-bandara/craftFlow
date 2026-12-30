@@ -12,10 +12,11 @@ export default function QuantitySelector({quantity, onIncrease, onDecrease}: Qua
         <View style={styles.container}>
 
             <Pressable
-                accessibilityRole="button"
-                accessibilityLabel="Increase quantity"
                 onPress={onIncrease}
                 style={styles.quantityButton}
+                accessibilityRole="button"
+                accessibilityLabel="Increase quantity"
+                accessibilityHint="Increase the selected product quantity by one"
             >
                 <Text style={styles.buttonText}>+</Text>
             </Pressable>
@@ -26,11 +27,13 @@ export default function QuantitySelector({quantity, onIncrease, onDecrease}: Qua
 
 
             <Pressable
-                accessibilityRole="button"
-                accessibilityLabel="Increase quantity"
                 onPress={onDecrease}
                 style={styles.quantityButton}
-            >
+                accessibilityRole="button"
+                accessibilityLabel="Decrease quantity"
+                accessibilityHint="Decrease the selected product quantity by one"
+                accessibilityState={{ disabled: quantity <= 1 }}
+>
                 <Text style={styles.buttonText}>-</Text>
             </Pressable>
         </View>
@@ -48,11 +51,11 @@ const styles = StyleSheet.create({
     },
     quantity: {
         fontSize: 40,
-        color: '#FF7500',
+        color: '#990033',
         fontWeight: 'bold'
     },
     quantityButton: {
-        backgroundColor: '#FF7500',
+        backgroundColor: '#990033',
         borderRadius: 15,
         paddingHorizontal: 6,
         paddingVertical: 2,

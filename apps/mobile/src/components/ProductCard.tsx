@@ -1,5 +1,5 @@
 import { View, Text, Pressable, StyleSheet } from "react-native";
-import { Product } from "@/types/product";
+import type { Product } from "@/types/product";
 import { LinearGradient } from 'expo-linear-gradient';
 
 
@@ -24,20 +24,18 @@ export default function ProductCard({product, onViewDetails}: ProductCardProps){
 
             <Pressable
                 onPress={handlePress}
-                style={({ pressed }) => ({
-                    opacity: pressed ? 0.7 : 1
-                })}
+                accessibilityRole="button"
+                accessibilityLabel={`View details for ${product.name}`}
+                accessibilityHint={`Opens the details page for ${product.name}`}
+
+                style={({ pressed }) => [
+                    styles.button,
+                    { opacity: pressed ? 0.7 : 1 },
+                ]}            
             >
-                <LinearGradient
-                    colors={['#FF3B1D', '#FF7500', '#FFC15E']}
-                    start={{ x: 0, y: 0 }}
-                    end={{ x: 1, y: 0 }}
-                    style={styles.gradient}
-                >
                     <Text style={styles.buttonText}>
                         View Details
                     </Text>
-                </LinearGradient>
             </Pressable>        
         </View>
     )
@@ -67,14 +65,15 @@ const styles = StyleSheet.create({
         color:  "#000000"
     },
 
-    // button: {
-    //     borderRadius: 20,
-    //     paddingHorizontal: 6,
-    //     paddingVertical: 2,
-    //     alignItems: "center",
-    //     justifyContent: "center",
-    //     height: 35
-    // },
+    button: {
+        backgroundColor: '#990033',
+        borderRadius: 20,
+        paddingHorizontal: 6,
+        paddingVertical: 2,
+        alignItems: "center",
+        justifyContent: "center",
+        height: 40
+    },
     buttonText: {
         color:  "#ffffff",
         fontWeight: '600',

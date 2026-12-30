@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
         justifyContent: "space-evenly"
     },
     header: {
-        color: "#000000",
+        color: "#990033",
         fontSize: 30,
         fontWeight: "bold"
     },

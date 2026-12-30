@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet, Pressable, ScrollView } from 'react-native';
+import { View, Text, StyleSheet, Pressable, ScrollView, Alert } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { products } from '@/data/products';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -45,15 +45,29 @@ export default function ProductDetailsScreen() {
             </View>
         );
     }
-
+    const validProduct = product;
     const subtotal = product.price * quantity
 
+    function handleAddToCart() {
+        Alert.alert(
+            'Cart Preview',
+            `${quantity} x ${validProduct.name}\nSubtotal: Rs. ${subtotal.toFixed(2)}`,
+            [
+                { text: 'OK' }
+            ]
+        );
+    }
     return (
         <SafeAreaView style={styles.screen}>
 
             <ScrollView contentContainerStyle={styles.content}>
 
-                <Pressable onPress={() => router.back()}>
+                <Pressable 
+                    onPress={() => router.back()}
+                    accessibilityRole="button"
+                    accessibilityLabel="Back"
+                    accessibilityHint="Returns to the previous screen."
+                >
                     <Text style={styles.backButton}> ⇽ Back</Text>
                 </Pressable>
 
@@ -87,6 +101,16 @@ export default function ProductDetailsScreen() {
 
                 </View>
 
+                <Pressable
+                    style={styles.addToCartButton}
+                    onPress={handleAddToCart}
+                    accessibilityRole="button"
+                    accessibilityLabel="Preview selected product in cart"
+                    accessibilityHint="Displays the selected product, quantity and subtotal"
+                >
+                    <Text style={styles.addToCartButtonText}>Preview Cart</Text>
+                </Pressable>
+
             </ScrollView>
         </SafeAreaView>
     );
@@ -107,7 +131,7 @@ const styles = StyleSheet.create({
     },
     backButton: {
         fontSize: 16,
-        color: '#FF7500',
+        color: '#990033',
         fontWeight: 'bold',
     },
     screen: {
@@ -121,7 +145,6 @@ const styles = StyleSheet.create({
     subtotal: {
         fontSize: 18,
         fontWeight: 'bold',
-        justifyContent: 'space-between'
     },
     horizontalLine: {
         height: 1,
@@ -153,7 +176,20 @@ const styles = StyleSheet.create({
         fontWeight: 'bold',
         marginTop: 20,
         fontSize: 20,
-    },    
+    },
+    addToCartButton: {
+        backgroundColor: '#990033',
+        padding: 16,
+        borderRadius: 12,
+        marginTop: 2,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    addToCartButtonText: {
+        fontSize: 18,
+        fontWeight: 'bold',
+        color: '#ffffff',
+    }
 
 
 });
